@@ -46,28 +46,28 @@ export function formatJson(data: unknown): string {
 // ---------------------------------------------------------------------------
 
 function rhrPart(s: MetricSnapshot): string {
-  if (s.value === null) {
+  const value = formatNumber(s.value);
+  if (value === MISSING) {
     return `RHR ${MISSING}`;
   }
   const glyph = arrow(s.trend);
-  const base = `RHR ${s.value.toFixed(0)}`;
+  const base = `RHR ${value}`;
   return glyph ? `${base} ${glyph}` : base;
 }
 
 function hrvPart(s: MetricSnapshot): string {
-  if (s.value === null) {
+  const value = formatNumber(s.value);
+  if (value === MISSING) {
     return `HRV ${MISSING}`;
   }
   const glyph = arrow(s.trend);
-  const base = `HRV ${s.value.toFixed(0)}ms`;
+  const base = `HRV ${value}ms`;
   return glyph ? `${base} ${glyph}` : base;
 }
 
 function spo2Part(s: MetricSnapshot): string {
-  if (s.value === null) {
-    return `SpO2 ${MISSING}`;
-  }
-  return `SpO2 ${s.value.toFixed(1)}%`;
+  const value = formatNumber(s.value, 1);
+  return value === MISSING ? `SpO2 ${MISSING}` : `SpO2 ${value}%`;
 }
 
 function sleepPart(sleep: SleepSession | null): string {
