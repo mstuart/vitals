@@ -108,6 +108,16 @@ describe("formatPercent", () => {
 });
 
 describe("formatBareSummary", () => {
+  it("renders non-finite metrics as missing, without units or trend arrows", () => {
+    const s = summary({
+      hrv: snap({ trend: "rising", value: Number.POSITIVE_INFINITY }),
+      rhr: snap({ trend: "falling", value: Number.NaN }),
+      spo2: snap({ value: Number.NEGATIVE_INFINITY }),
+    });
+    const [line] = formatBareSummary(s).split("\n");
+    expect(line).toBe("RHR —  HRV —  Sleep 7.2h 93%eff  SpO2 —");
+  });
+
   it("renders a missing metric as an em dash, not 0 or NaN", () => {
     const s = summary({ rhr: emptySnap("rhr") });
     const [line] = formatBareSummary(s).split("\n");
