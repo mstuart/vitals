@@ -54,19 +54,8 @@ const LOW_HYDRATION_ML = 40 * 29.5735;
 
 const ML_PER_OZ = 29.5735;
 
-const ALCOHOL_KEYWORDS = [
-  "whiskey",
-  "bourbon",
-  "old fashioned",
-  "beer",
-  "wine",
-  "cocktail",
-  "alcohol",
-  "vodka",
-  "tequila",
-  "rum",
-  "gin",
-];
+const ALCOHOL_KEYWORD_RE =
+  /(?<!\p{L})(?:whiskeys?|bourbons?|old[\s-]+fashioneds?|beers?|wines?|cocktails?|alcohol|vodkas?|tequilas?|rums?|gins?)(?!\p{L})/iu;
 
 type Add = (line?: string) => void;
 
@@ -175,8 +164,7 @@ function formatTime(ts: string): string {
 }
 
 function isAlcohol(foodDisplayName: string | null): boolean {
-  const food = (foodDisplayName ?? "").toLowerCase();
-  return ALCOHOL_KEYWORDS.some((k) => food.includes(k));
+  return ALCOHOL_KEYWORD_RE.test(foodDisplayName ?? "");
 }
 
 function sumMillilitersByDate(
