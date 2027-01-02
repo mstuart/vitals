@@ -83,7 +83,8 @@ export function localDate(
     return null;
   }
   const shifted = new Date(ms + utcOffsetSeconds * 1000);
-  return `${shifted.getUTCFullYear()}-${pad2(shifted.getUTCMonth() + 1)}-${pad2(shifted.getUTCDate())}`;
+  const year = shifted.getUTCFullYear();
+  return year >= 1 && year <= 9999 ? shifted.toISOString().slice(0, 10) : null;
 }
 
 /** Local day for a sample time, preferring its civilTime when present. */

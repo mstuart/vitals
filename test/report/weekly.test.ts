@@ -344,6 +344,30 @@ describe("weeklyReport", () => {
     expect(dataLine).toMatch(TWENTY_MS_RE);
   });
 
+  it("does not flag alcohol when a keyword occurs inside another word", () => {
+    const store = openStore(":memory:");
+    try {
+      const batch = knownBatch();
+      batch.nutrition.push(
+        nutrition({
+          date: "2026-06-06",
+          foodDisplayName: "Ginger lemonade and chicken drumsticks",
+          ts: "2026-06-06T18:00:00.000Z",
+        }),
+        nutrition({
+          date: "2026-06-07",
+          foodDisplayName: "RUM and cola",
+          ts: "2026-06-07T18:00:00.000Z",
+        })
+      );
+      store.writeBatch(batch);
+      const report = weeklyReport(store, { asOf: ASOF });
+      expect(report).toContain("Alcohol logged on 2026-06-05, 2026-06-07.");
+    } finally {
+      store.close();
+    }
+  });
+
   it("never emits a line longer than the 72-column report width", () => {
     const store = openStore(":memory:");
     store.writeBatch(knownBatch());
